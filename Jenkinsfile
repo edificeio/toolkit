@@ -5,6 +5,8 @@ pipeline {
       stage('Init') {
         steps {
           checkout scm
+          // .npmrc is untracked: drop any copy left by an interrupted Nexus publish
+          sh 'rm -f .npmrc nexus-rename.js'
           sh './build.sh clean init'
         }
       }
