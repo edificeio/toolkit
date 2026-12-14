@@ -40,6 +40,13 @@ pipeline {
             }
           }
         }
+        post {
+          always {
+            // The Nexus .npmrc reads ${NPM_TOKEN}: left in the workspace, it breaks the next
+            // build's npm install (npm 6 fails on an undefined variable), npmjs included
+            sh 'rm -f .npmrc nexus-rename.js'
+          }
+        }
       }
     }
 }
